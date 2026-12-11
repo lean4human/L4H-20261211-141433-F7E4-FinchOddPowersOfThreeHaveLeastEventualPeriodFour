@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Parameter zero is admitted and selects lag three. Parameters one and two select twenty-seven and two hundred forty-three.",
+      "clause": "odd-power-lags",
+      "conclusion": "The target imposes its sequence and period conclusion at each resulting lag, preserving the universal assertion.",
+      "definitions": "The lag is three raised to the exponent twice the parameter plus one, so the full exponent is odd and positive.",
+      "dependencies": "The lag expression uses ordinary natural-number multiplication, addition and exponentiation.",
+      "hypotheses": "The allowed parameter range supplies the positivity of the lag without a separate assumption on the lag.",
+      "nonvacuity": "Each natural parameter determines a positive lag at which the prescribed initial conditions and recurrence define a sequence.",
+      "quantifiers": "The source says for all nonnegative integer parameters, represented by a universal binder over every natural number.",
+      "scope_and_credit": "Finch’s second assertion is independently quantified. His first assertion names a separately quantified quadratic family of lags.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lag three, the initial block assigns zero at positions one and two and one at position three. Position zero is immaterial.",
+      "clause": "sequence-domain-and-initial-values",
+      "conclusion": "The two initial conditions set the positive positions below the lag to zero and the position at the lag to one.",
+      "definitions": "The residue ring modulo three represents the source’s values zero, one and two with arithmetic modulo three.",
+      "dependencies": "The interpretation uses the natural-number order on indices and the standard residue-ring constants in Mathlib.",
+      "hypotheses": "The lower bound of one and the strict upper bound at the lag restrict the zero condition to the source’s initial zero positions.",
+      "nonvacuity": "The initial zero positions and the position assigned one are disjoint. The remaining positive values are determined in order by the recurrence.",
+      "quantifiers": "For each selected lag the witness is a function on natural indices. Every positive index below the lag has prescribed value zero.",
+      "scope_and_credit": "The positive-indexed initial values and the value ring are specified by Finch in Section One on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first recursive index, the previous term is at the lag and the delayed term is at one. No call reaches index zero.",
+      "clause": "quadratic-step",
+      "conclusion": "The square applies to the delayed sequence value. Addition and squaring are performed modulo three as in recurrence A.",
+      "definitions": "The next value is the previous value plus the square of the term at the current index minus the lag, in the residue ring modulo three.",
+      "dependencies": "The rule uses natural subtraction for indices and ring operations on sequence values. The index bounds preclude truncation for both subtractions.",
+      "hypotheses": "A positive lag and an index above the lag put both input indices strictly before the current index and at least at one.",
+      "nonvacuity": "Given the initial values, each step fixes exactly one new positive-indexed value from values already fixed.",
+      "quantifiers": "The recurrence equality holds at every natural index at least one more than the lag for the same sequence witness.",
+      "scope_and_credit": "The recurrence is Finch’s rule A on page one. The first recursive index is given explicitly on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold zero requires equality at all positive indices. A positive candidate period smaller than four would violate the asserted leastness.",
+      "clause": "least-positive-eventual-period-four",
+      "conclusion": "Four must itself belong to the period set and must be less than or equal to each member, giving the stated least positive eventual period.",
+      "definitions": "The relevant set consists of positive integers with eventual equality at the corresponding shift. The target applies the least-element predicate to that set.",
+      "dependencies": "Mathlib’s least-element predicate combines membership with a lower bound on all set members. The source definition uses the same leastness.",
+      "hypotheses": "Positivity applies to periods, and the threshold is allowed to be zero. The same sequence fixed by the initial values and rule is used for every candidate period.",
+      "nonvacuity": "The source shows eventual periodicity by the finite state space of successive blocks. The target specifically requires a threshold for period four.",
+      "quantifiers": "Each positive candidate period may have its own nonnegative threshold. Its equality must hold at all indices strictly greater than that threshold.",
+      "scope_and_credit": "Finch defines this period on page one. The value four is the claim of the second assertion on page five, where the reported checks cover three lags.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d212e57048d09d988c609acfa2854741c1a8742d9f6bf7959f2e47b25ff1965",
+  "repository": "lean4human/L4H-20261211-141433-F7E4-FinchOddPowersOfThreeHaveLeastEventualPeriodFour",
+  "reviewer_operation": "site-review--ubHheq8Wiqpxan24Bedqi3e2e0RVJ2E2tLqMlGsra0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete second assertion of Finch’s Conjecture Fourteen on page five is represented by the universal odd-power lag expression and the conclusion of least positive eventual period four. The source definitions on pages one and six supply the residue ring, positive initial indices, initial values, and every recursive step. The least-element condition expresses the full positive-period definition, including the strictly greater threshold condition and the requirement that four itself occur among the eventual periods. The separately quantified first assertion belongs to its own registered target.",
+  "source_digest": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813",
+  "target_id": "proposition"
+}

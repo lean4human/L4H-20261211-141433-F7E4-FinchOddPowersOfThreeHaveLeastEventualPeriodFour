@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove Finch’s assertion that for every integer $j \\ge 0$,\n$$N_A\\bigl(3^{2j+1}\\bigr)=4.$$",
+      "id": "odd-power-lags",
+      "lean_fragment": "∀ j : ℕ,\n    let k : ℕ := 3 ^ (2 * j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, recurrence A is the sequence $(x_n)_{n\\ge 1}$ in $\\mathbb{Z}/3\\mathbb{Z}$ determined by\n$$\nx_n=0 \\quad (1\\le n<k), \\qquad x_k=1, \\qquad",
+      "id": "sequence-domain-and-initial-values",
+      "lean_fragment": "∃ x : ℕ → ZMod 3,\n      (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n      x k = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_n=x_{n-1}+x_{n-k}^{2} \\quad (n\\ge k+1).",
+      "id": "quadratic-step",
+      "lean_fragment": "(∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N_A(k)$ for the least positive integer $p$ for which there is a nonnegative integer $\\mu$ such that $x_{n+p}=x_n$ for every integer $n>\\mu$.",
+      "id": "least-positive-eventual-period-four",
+      "lean_fragment": "IsLeast {p : ℕ | 0 < p ∧ ∃ μ : ℕ, ∀ n : ℕ, μ < n → x (n + p) = x n} 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb17effd8686281aac4332e40c7cc344bd452dd3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition represents the specified initial values and recurrence and asks whether four is the least positive eventual period for every lag in this family.",
+      "credit": "Steven Finch stated this assertion in the second clause of Conjecture Fourteen in his 2026 preprint Three Quadratic Recurrences Modulo Three. He reported checks at lags three, twenty-seven, and two hundred forty-three.",
+      "motivation": "Finch singled out odd powers of three as a family of lags where the prescribed quadratic recurrence modulo three appears to settle into a cycle of least period four. His capture criterion explains how a sufficiently long run of zeros four places apart forces this behavior.",
+      "statement": "Prove or disprove Finch’s assertion that for every integer $j \\ge 0$,\n$$N_A\\bigl(3^{2j+1}\\bigr)=4.$$",
+      "title": "Finch’s conjecture on least eventual period four at odd powers of three"
+    },
+    "zh": {
+      "contribution": "这项 Lean 形式化保留了指定初值和递推，询问该滞后量族中每个滞后量所对应序列的最小正最终周期是否等于四。",
+      "credit": "史蒂文·芬奇在二〇二六年预印本《模三的三种二次递推：可证明的结果与猜想》的猜想十四第二项提出该断言，并报告核查了滞后量三、二十七和二百四十三。",
+      "motivation": "芬奇指出，把三的奇次幂用作滞后量时，给定初值的模三二次递推似乎总会进入最小周期为四的循环。他的捕获判据说明了为何足够长的每隔四项出现一次零的串会迫使序列进入这样的循环。",
+      "statement": "证明或否证芬奇的断言，即对每个整数 $j\\ge 0$ 都有\n$$N_A\\bigl(3^{2j+1}\\bigr)=4.$$",
+      "title": "芬奇关于三的奇次幂滞后下最小最终周期为四的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-141433-F7E4-FinchOddPowersOfThreeHaveLeastEventualPeriodFour",
+  "review_scope": {
+    "boundary_cases": "The exponent parameter zero gives lag three. The last initial value is indexed by the lag. At the first recursive step the delayed term has index one. A threshold of zero allows the periodic equality at every positive index.",
+    "correspondence": {
+      "conclusion": "For every allowed lag, four belongs to the set of positive eventual periods and is less than or equal to every member of that set.",
+      "correspondence": "The initial values and recurrence uniquely determine the positive-indexed sequence. The existential function in the target represents this sequence, and the least-element predicate expresses the period equality in the source.",
+      "definitions": "Section One on page one defines recurrence A, its initial values in the residues modulo three, and the least positive eventual period. Section Six on page six gives the explicit first index for the recurrence.",
+      "hypotheses": "The natural parameter takes all nonnegative integer values, so the resulting lag is always at least three. For each lag the recurrence is fixed by zero values before the lag and value one at the lag.",
+      "reviewer": "site-review--ubHheq8Wiqpxan24Bedqi3e2e0RVJ2E2tLqMlGsra0",
+      "scope": "This review covers the second assertion named by Finch. The first assertion quantifies separately over a quadratic family of lags. The experimental checks reported for the odd powers cover three lags.",
+      "source_statement": "Section Four on page five of Steven Finch’s version-one preprint states the second assertion of Conjecture Fourteen. It quantifies over every nonnegative integer parameter, and the lag is three raised to twice that parameter plus one."
+    },
+    "dependencies": "The target uses Mathlib for natural numbers, the residue ring modulo three, and the least-element predicate. The author’s finite checks and capture criterion explain the source context.",
+    "domains": "The lag and exponent parameter are natural numbers, the recurrence uses positive indices, its values are residues modulo three, the candidate period is positive, and the threshold is a natural number.",
+    "nonvacuity": "The recurrence gives a sequence by assigning the initial values and successively applying the rule to earlier terms. The least-element requirement also demands that four itself is an eventual period.",
+    "preparer": "site-publication-eb17effd8686281aac4332e40c7cc344bd452dd3",
+    "reviewer": "site-review--ubHheq8Wiqpxan24Bedqi3e2e0RVJ2E2tLqMlGsra0",
+    "source_sha256": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813",
+    "target_digest": "1bf843c1f33f0c87ff07de150c9bb40a944db53b918bed1ee38c643158494bf9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steven Finch"
+    ],
+    "locator": "Section Four, page five, second clause of Conjecture Fourteen. Section One, page one, gives the initial conditions, recurrence A, and the definition of least positive eventual period.",
+    "path": "README.md",
+    "prior_credit": "Steven Finch stated this assertion in the second clause of his fourteenth conjecture and reported checks at lags three, twenty-seven, and two hundred forty-three.",
+    "revision": "eb17effd8686281aac4332e40c7cc344bd452dd3",
+    "sha256": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813"
+  },
+  "source_digest": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813",
+  "sources": {
+    "README.md": {
+      "sha256": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ,\n    let k : ℕ := 3 ^ (2 * j + 1)\n    ∃ x : ℕ → ZMod 3,\n      (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n      x k = 1 ∧\n      (∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2) ∧\n      IsLeast {p : ℕ | 0 < p ∧ ∃ μ : ℕ, ∀ n : ℕ, μ < n → x (n + p) = x n} 4\n",
+    "state": "preparing",
+    "target_digest": "1bf843c1f33f0c87ff07de150c9bb40a944db53b918bed1ee38c643158494bf9"
+  },
+  "target_id": "proposition"
+}
