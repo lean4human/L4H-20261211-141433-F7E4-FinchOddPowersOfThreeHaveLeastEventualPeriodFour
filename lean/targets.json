@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-141433-F7E4-FinchOddPowersOfThreeHaveLeastEventualPeriodFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove Finch’s assertion that for every integer $j \\ge 0$,\n$$N_A\\bigl(3^{2j+1}\\bigr)=4.$$",
+          "title": "Finch’s conjecture on least eventual period four at odd powers of three",
+          "value": "This assertion asks whether at every lag that is an odd power of three, the prescribed quadratic recurrence modulo three eventually has least positive period four."
+        },
+        "zh": {
+          "statement": "证明或否证芬奇的断言，即对每个整数 $j\\ge 0$ 都有\n$$N_A\\bigl(3^{2j+1}\\bigr)=4.$$",
+          "title": "芬奇关于三的奇次幂滞后下最小最终周期为四的猜想",
+          "value": "这一断言询问，当滞后量取三的任意奇次幂时，给定初值的模三二次递推的最小正最终周期是否总为四。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steven Finch"
+        ],
+        "locator": "Section Four, page five, second clause of Conjecture Fourteen. Section One, page one, gives the initial conditions, recurrence A, and the definition of least positive eventual period.",
+        "path": "README.md",
+        "prior_credit": "Steven Finch stated this assertion in the second clause of his fourteenth conjecture and reported checks at lags three, twenty-seven, and two hundred forty-three.",
+        "revision": "eb17effd8686281aac4332e40c7cc344bd452dd3",
+        "sha256": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813"
+      },
+      "state": "preparing",
+      "target_digest": "1bf843c1f33f0c87ff07de150c9bb40a944db53b918bed1ee38c643158494bf9"
+    }
+  }
 }
