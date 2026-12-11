@@ -24,6 +24,30 @@
           "value": "这一断言询问，当滞后量取三的任意奇次幂时，给定初值的模三二次递推的最小正最终周期是否总为四。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent parameter zero gives lag three. The last initial value is indexed by the lag. At the first recursive step the delayed term has index one. A threshold of zero allows the periodic equality at every positive index.",
+        "correspondence": {
+          "conclusion": "For every allowed lag, four belongs to the set of positive eventual periods and is less than or equal to every member of that set.",
+          "correspondence": "The initial values and recurrence uniquely determine the positive-indexed sequence. The existential function in the target represents this sequence, and the least-element predicate expresses the period equality in the source.",
+          "definitions": "Section One on page one defines recurrence A, its initial values in the residues modulo three, and the least positive eventual period. Section Six on page six gives the explicit first index for the recurrence.",
+          "hypotheses": "The natural parameter takes all nonnegative integer values, so the resulting lag is always at least three. For each lag the recurrence is fixed by zero values before the lag and value one at the lag.",
+          "reviewer": "site-review--ubHheq8Wiqpxan24Bedqi3e2e0RVJ2E2tLqMlGsra0",
+          "scope": "This review covers the second assertion named by Finch. The first assertion quantifies separately over a quadratic family of lags. The experimental checks reported for the odd powers cover three lags.",
+          "source_statement": "Section Four on page five of Steven Finch’s version-one preprint states the second assertion of Conjecture Fourteen. It quantifies over every nonnegative integer parameter, and the lag is three raised to twice that parameter plus one."
+        },
+        "dependencies": "The target uses Mathlib for natural numbers, the residue ring modulo three, and the least-element predicate. The author’s finite checks and capture criterion explain the source context.",
+        "domains": "The lag and exponent parameter are natural numbers, the recurrence uses positive indices, its values are residues modulo three, the candidate period is positive, and the threshold is a natural number.",
+        "evidence": {
+          "audit_sha256": "a30d6f41806f17060fb3c0346c74969ac9ee6b1599d4b6cbb40c74cb04525d9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d212e57048d09d988c609acfa2854741c1a8742d9f6bf7959f2e47b25ff1965"
+        },
+        "nonvacuity": "The recurrence gives a sequence by assigning the initial values and successively applying the rule to earlier terms. The least-element requirement also demands that four itself is an eventual period.",
+        "preparer": "site-publication-eb17effd8686281aac4332e40c7cc344bd452dd3",
+        "reviewer": "site-review--ubHheq8Wiqpxan24Bedqi3e2e0RVJ2E2tLqMlGsra0",
+        "source_sha256": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813",
+        "target_digest": "1bf843c1f33f0c87ff07de150c9bb40a944db53b918bed1ee38c643158494bf9"
+      },
       "source": {
         "authors": [
           "Steven Finch"
@@ -34,7 +58,7 @@
         "revision": "eb17effd8686281aac4332e40c7cc344bd452dd3",
         "sha256": "84b7049107136e258d085fbe32c4d4dff4bf7dbf9c5fb2e243d48e3da33fd813"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bf843c1f33f0c87ff07de150c9bb40a944db53b918bed1ee38c643158494bf9"
     }
   }
